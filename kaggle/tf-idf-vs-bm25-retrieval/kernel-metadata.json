@@ -1,0 +1,14 @@
+{
+  "id": "maryamali2965/tf-idf-vs-bm25-retrieval",
+  "title": "TF IDF vs BM25 Retrieval",
+  "code_file": "tf-idf-vs-bm25-retrieval.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "false",
+  "enable_gpu": "false",
+  "enable_internet": "false",
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}
