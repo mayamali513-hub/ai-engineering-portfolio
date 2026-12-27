@@ -8,7 +8,7 @@ Development is AI-assisted. Proposed changes are reviewed before merging; metric
 
 | Project | Focus | Status |
 | --- | --- | --- |
-| [Retrieval baseline](projects/retrieval_baseline/) | TF-IDF search, ranking, retrieval evaluation | Initial implementation |
+| [Retrieval baseline](projects/retrieval_baseline/) | TF-IDF, BM25, graded retrieval evaluation | Benchmarked lexical retrieval |
 
 ## Engineering workflow
 
@@ -19,8 +19,8 @@ Development is AI-assisted. Proposed changes are reviewed before merging; metric
 
 ## Roadmap
 
-1. Extend the retrieval baseline with BM25, a realistic evaluation corpus, and comparative metrics.
-2. Add semantic retrieval and assess relevance, latency, cost, and failure modes.
+1. Establish TF-IDF and BM25 baselines with a labeled synthetic benchmark and comparative metrics (implemented).
+2. Add semantic and hybrid retrieval, evaluate on a larger independent corpus, and assess relevance, latency, cost, and failure modes.
 3. Build a retrieval-augmented question-answering service with source citations and tests.
 4. Explore computer vision and applied ML projects with reproducible evaluation.
 5. Package mature projects as APIs or deployable applications.
