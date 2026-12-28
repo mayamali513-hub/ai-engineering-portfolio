@@ -1,4 +1,4 @@
-"""Reproducible graded-relevance benchmark for lexical retrieval."""
+"""Reproducible graded-relevance benchmark for lexical and distributional retrieval."""
 import argparse
 from collections import defaultdict
 from dataclasses import dataclass
@@ -9,6 +9,8 @@ from statistics import mean
 from typing import Protocol
 
 from bm25 import BM25Retriever
+from semantic import DistributionalRetriever
+from hybrid import HybridRetriever
 from retrieval import Result, TfidfRetriever
 
 DEFAULT_DATA = Path(__file__).parent / "data" / "synthetic_relevance.json"
@@ -112,12 +114,20 @@ def evaluate_retriever(model: Retriever, queries: list[Query],
     }
 
 
+def build_models(documents: dict[str, str]) -> dict[str, Retriever]:
+    bm25 = BM25Retriever(documents)
+    distributional = DistributionalRetriever(documents)
+    return {
+        "TF-IDF": TfidfRetriever(documents),
+        "BM25": bm25,
+        "Distributional": distributional,
+        "Hybrid RRF": HybridRetriever([bm25, distributional]),
+    }
+
+
 def run_benchmark(path: Path = DEFAULT_DATA, k: int = 3) -> dict:
     documents, queries = load_dataset(path)
-    models: dict[str, Retriever] = {
-        "TF-IDF": TfidfRetriever(documents),
-        "BM25": BM25Retriever(documents),
-    }
+    models = build_models(documents)
     return {
         "documents": len(documents),
         "queries": len(queries),
@@ -130,12 +140,12 @@ def run_benchmark(path: Path = DEFAULT_DATA, k: int = 3) -> dict:
 def print_report(report: dict) -> None:
     k = report["k"]
     print(f"{report['documents']} documents | {report['queries']} queries | k={k}")
-    print(f"{'Model/group':<25} {'MRR':>7} {'P':>7} {'R':>7} {'Hit':>7} {'nDCG':>7}")
+    print(f"{'Model/group':<34} {'MRR':>7} {'P':>7} {'R':>7} {'Hit':>7} {'nDCG':>7}")
     for name, results in report["models"].items():
         for group, metrics in [("overall", results["overall"]),
                                *results["groups"].items()]:
             label = f"{name}/{group}"
-            print(f"{label:<25}" + "".join(
+            print(f"{label:<34}" + "".join(
                 f"{metrics[metric]:7.3f}"
                 for metric in ("mrr", "precision", "recall", "hit_rate", "ndcg")
             ))

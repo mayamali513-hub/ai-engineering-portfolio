@@ -1,6 +1,6 @@
-# Lexical retrieval baseline
+# Retrieval experiments: lexical, distributional and hybrid search
 
-Dependency-free TF-IDF and Okapi BM25 implementations for experiments leading toward RAG. Both share the same tokenizer and expose the same `search(query, k)` interface, returning ranked document IDs and scores.
+A dependency-free comparison of TF-IDF, BM25, corpus-trained sparse distributional vectors and hybrid retrieval. Each exposes the same `search(query, k)` interface. These experiments build toward retrieval-augmented generation (RAG).
 
 ## Run
 
@@ -12,47 +12,50 @@ python projects/retrieval_baseline/benchmark.py --k 3
 python projects/retrieval_baseline/benchmark.py --k 5
 python projects/retrieval_baseline/benchmark.py --k 3 --json
 python -m unittest discover -s projects/retrieval_baseline -p 'test_*.py' -v
+python scripts/build_retrieval_notebook.py --check
+python scripts/validate_kaggle_notebooks.py
 ```
 
-The original four-document smoke test remains available. The benchmark now uses a separate versioned dataset; the JSON output includes every query, its relevance labels, retrieved document IDs, per-query metrics, and group averages.
+The original four-document smoke test remains available. JSON output contains per-query judgments, retrieved document IDs, metrics and group averages. The revised, self-contained [Kaggle notebook](../../kaggle/tf-idf-vs-bm25-retrieval/) embeds the actual source definitions and the dataset. Regenerate it with `python scripts/build_retrieval_notebook.py`.
 
 ## Methods
 
-- **TF-IDF**: log-scaled term frequency, smoothed inverse document frequency, and L2-normalized cosine similarity.
-- **BM25**: positive inverse document frequency, term-frequency saturation (k1=1.2), and document-length normalization (b=0.75). An inverted index accumulates scores only for matching documents. Query repetitions are ignored. Parameters are fixed, not tuned on this evaluation fixture.
-- Both methods break ties by document ID. They omit zero-score documents. Scores from the two systems are not directly comparable.
+- **TF-IDF:** log-scaled term frequency, smoothed inverse document frequency, L2-normalized cosine similarity.
+- **BM25:** an inverted index, positive inverse document frequency, term-frequency saturation (k1=1.2), document-length normalization (b=0.75).
+- **Distributional:** fixed stopwords and a symmetric context window of four content tokens. Fit positive pointwise mutual information (PPMI) word-context vectors on indexed document text only; weight and pool normalized vectors using IDF and log-scaled counts, then rank by cosine similarity. Words with no learned positive context and out-of-vocabulary terms are ignored. This statistical baseline captures shared context, not the knowledge or generalization of a pretrained neural embedding model.
+- **Hybrid RRF:** fuse BM25 and distributional rankings using equal-weight reciprocal rank fusion, adding 1/(60+rank) for each candidate, with candidate depth at least 10. No raw scores are mixed.
 
-## Dataset and evaluation protocol
+Settings are fixed, not optimized against relevance judgments. All methods break ties by document ID, and omit documents without a positive score. No packages, network, GPU, or API credentials are required.
 
-[synthetic_relevance.json](data/synthetic_relevance.json) contains 30 original, synthetic software-engineering knowledge snippets and 24 manually authored queries, six each in four groups: keyword, multi-evidence, ambiguous, and paraphrase. Development and fixture creation are AI-assisted. No external dataset or personal data is used.
+## Dataset and evaluation
 
-Relevance grade 2 means directly relevant; grade 1 means supportive or partially relevant; unlisted documents have grade 0. Judgments are illustrative, not independently annotated or exhaustive. Models access the same documents, queries, labels, and cutoff. There is no learned parameter fitting or tuning on relevance labels.
+[synthetic_relevance.json](data/synthetic_relevance.json), version 1.0, contains 30 original synthetic software-engineering snippets and 24 manually authored queries (six each in keyword, multi-evidence, ambiguous, paraphrase groups). Development is AI-assisted. No external or personal data is used. Grade 2 means directly relevant, grade 1 supportive or partially relevant, and all other documents are treated as grade 0. Labels are illustrative, not independent or exhaustive. Both lexical and distributional models are fitted only on document text, with no relevance-label fitting.
 
-Reported values are macro-averages across the 24 queries:
-
-- MRR@k: reciprocal rank of the first relevant result, or zero if missed.
-- Precision@k: relevant documents returned divided by k (including unfilled positions).
-- Recall@k: relevant documents returned divided by all labeled relevant documents.
-- Hit rate@k: fraction of queries with at least one relevant result.
-- nDCG@k: graded discounted cumulative gain using (2^grade - 1) gains divided by ideal DCG at k.
+Macro-averaged measures: mean reciprocal rank (MRR), precision (relevant returns divided by k, including empty positions), recall (relevant returns divided by all labeled relevant documents), hit rate (at least one relevant return), and nDCG (graded gain `2^grade - 1` discounted by log rank, normalized by ideal DCG at k).
 
 ## Measured results
 
-Reproduced locally on 2026-12-27 using Python 3.12.16 and the dataset version 1.0. All 28 unit tests passed, including known-formula, ranking, metric, input validation, and reproducibility checks.
+Locally executed 2026-12-28 on Python 3.12. All 40 unit tests passed; the notebook generator's consistency check passed, and all eight notebook code cells executed via the repository validator.
 
 | Model | k | MRR | Precision | Recall | Hit rate | nDCG |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | TF-IDF | 3 | 0.826 | 0.472 | 0.812 | 0.917 | 0.767 |
 | BM25 | 3 | 0.868 | 0.472 | 0.812 | 0.917 | 0.800 |
+| Distributional | 3 | 0.826 | 0.458 | 0.799 | 0.917 | 0.779 |
+| Hybrid RRF | 3 | 0.861 | 0.486 | 0.861 | 0.958 | 0.823 |
 | TF-IDF | 5 | 0.826 | 0.317 | 0.875 | 0.917 | 0.800 |
 | BM25 | 5 | 0.868 | 0.317 | 0.875 | 0.917 | 0.832 |
+| Distributional | 5 | 0.826 | 0.308 | 0.868 | 0.917 | 0.809 |
+| Hybrid RRF | 5 | 0.861 | 0.325 | 0.924 | 0.958 | 0.855 |
 
-At k=3, BM25 ranks relevant results slightly earlier on average (MRR 0.868 vs 0.826) and has better graded ordering (nDCG 0.800 vs 0.767). The tested models have identical aggregate recall, precision and hit rate. Both methods miss the container-portability and model-drift paraphrases (p01 and p03) among their top three and top five; common incidental words can dominate content-word mismatch.
+Hybrid RRF improves macro recall and nDCG relative to BM25 at both cutoffs, but slightly reduces MRR. The distributional-only model is not an overall improvement. At k=3, hybrid paraphrase recall is 0.833 versus 0.667 for both BM25 and TF-IDF.
 
-The keyword group achieves MRR 1.000 on both, whereas the paraphrase group's MRR is 0.500 for TF-IDF and 0.583 for BM25 at k=3. This is direct motivation for a future semantic/hybrid retrieval comparison, not proof that semantic methods will necessarily perform better.
+### Failure analysis
 
-## Limitations and next experiments
+- **p01 (container portability):** both lexical baselines miss the relevant containers passage at k=3. Distributional retrieves it second; hybrid retrieves it third.
+- **p03 (model drift):** all four methods miss the relevant drift passage at k=3 and k=5. The vocabulary mismatch persists.
+- **p04 (authentication):** distributional produces no results, whereas BM25 returns the correct passage second; hybrid retains it. Fusion complements rather than replaces lexical matching.
 
-The corpus is small, domain-specific, synthetic and curated by the same development process as the retrievers. These values cannot establish statistical significance or generalization to independently collected queries. The tokenizer has no stemming or stopword handling, the index resides in memory, and no production latency or memory benchmark has been performed. The independent [Kaggle smoke-test notebook](../../kaggle/tf-idf-vs-bm25-retrieval/) uses a smaller separate fixture and has different scores.
+These are descriptive outcomes on the fixed development fixture, not evidence of statistically significant or generalizable improvement. Query labels had already been examined in the previous iteration, so this is explicitly not a held-out test. The distributional model cannot infer unseen vocabulary, and corpus-trained contexts on 30 documents are sparse. Tokenization is simplistic, all indexes reside in memory, and no production latency or memory benchmark was performed.
 
-Next: evaluate semantic retrieval using a free appropriately licensed embedding model or a clearly labeled local alternative, add hybrid rank fusion, assess performance on a larger independent evaluation set, and report actual latency and resource use with controlled conditions.
+Next steps: evaluate a free appropriately licensed pretrained embedding model on an independent relevance dataset, characterize costs and latency with controlled conditions, then develop grounded answer generation with citations and abstention.

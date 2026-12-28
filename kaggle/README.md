@@ -2,9 +2,9 @@
 
 This directory contains independently runnable, AI-assisted notebooks intended for the Kaggle profile [maryamali2965](https://www.kaggle.com/maryamali2965).
 
-## Initial notebook
+## Retrieval benchmark notebook
 
-[TF-IDF vs BM25 Retrieval](tf-idf-vs-bm25-retrieval/tf-idf-vs-bm25-retrieval.ipynb) benchmarks two lexical retrieval methods on an original synthetic corpus. The notebook uses the Python standard library and requires no GPU, private data, or internet access.
+[TF-IDF vs BM25 Retrieval](tf-idf-vs-bm25-retrieval/tf-idf-vs-bm25-retrieval.ipynb) now compares four models: TF-IDF, BM25, corpus-trained distributional retrieval and hybrid reciprocal rank fusion. It embeds the same tested project code and 30-document, 24-query synthetic dataset. The notebook uses only the Python standard library and requires no GPU, private data, or internet access. Regenerate it with `python scripts/build_retrieval_notebook.py`; verify synchronization with `python scripts/build_retrieval_notebook.py --check`.
 
 ## Enable publishing
 
