@@ -4,7 +4,7 @@ This directory contains independently runnable, AI-assisted notebooks intended f
 
 ## Retrieval benchmark notebook
 
-[TF-IDF vs BM25 Retrieval](tf-idf-vs-bm25-retrieval/tf-idf-vs-bm25-retrieval.ipynb) now compares four models: TF-IDF, BM25, corpus-trained distributional retrieval and hybrid reciprocal rank fusion. It embeds the same tested project code and 30-document, 24-query synthetic dataset. The notebook uses only the Python standard library and requires no GPU, private data, or internet access. Regenerate it with `python scripts/build_retrieval_notebook.py`; verify synchronization with `python scripts/build_retrieval_notebook.py --check`.
+[TF-IDF vs BM25 Retrieval](tf-idf-vs-bm25-retrieval/tf-idf-vs-bm25-retrieval.ipynb) now compares four models: TF-IDF, BM25, corpus-trained distributional retrieval and hybrid reciprocal rank fusion. It embeds tested project code, two disjoint synthetic evaluation fixtures (76 documents and 56 queries total), and paired bootstrap diagnostics. The data is illustrative, not independently annotated. The notebook uses only the Python standard library and requires no GPU, private data, or internet access. Regenerate it with `python scripts/build_retrieval_notebook.py`; verify synchronization with `python scripts/build_retrieval_notebook.py --check`.
 
 ## Enable publishing
 

@@ -1,0 +1,350 @@
+{
+  "version": "1.0",
+  "provenance": "Original AI-assisted fictional university library support documents and manually authored graded relevance labels. Created after retrieval settings were fixed; disjoint from the technical glossary development fixture. No real institution, policies, personal data, or external dataset. Not independently annotated; illustrative evaluation only.",
+  "documents": {
+    "renewal": "Borrowed books can be renewed through My Library Account before the due date. Renewal is blocked if another patron has placed a hold, the item has reached its renewal limit, or the account is suspended.",
+    "holds": "Patrons may reserve a book that is checked out by selecting Place Hold in the catalog. When the book is ready, an email gives the pickup deadline; unclaimed holds are released to the next patron.",
+    "overdue": "An overdue loan remains on the patron account until returned or resolved. Reminder messages are advisory; the borrower must check the due date. Contact the loans desk for a disputed overdue record.",
+    "returns": "Return books through the staffed desk or the marked after-hours return chute. Equipment, laptops and fragile media must be returned directly to staff, not placed in the chute.",
+    "lost-items": "A missing borrowed item should be reported to the loans desk promptly. Staff can mark the loan as lost and explain replacement procedures. A later recovered item can be reviewed for reversal.",
+    "interlibrary": "For a book or article unavailable in the local collection, submit an interlibrary loan request with title, author and publication details. Delivery can vary by lending institution and licensing restrictions.",
+    "catalog": "Search the library catalog by title, author, subject or ISBN. Use the format and availability filters to distinguish physical books from digital resources and locate the correct edition.",
+    "ebooks": "Electronic books may allow browser reading or limited downloads depending on the publisher license. Simultaneous-user restrictions can prevent access temporarily; try again later or request another edition.",
+    "articles": "Find journal articles through the discovery portal or a subject database. Use a DOI or complete citation to locate full text, then follow the library access link.",
+    "remote-access": "Off-campus database access requires signing in through the university library gateway with a campus identity. Start from the library website rather than a publisher bookmark to establish the institutional session.",
+    "publisher-paywall": "If a subscribed article displays a payment screen, reopen it via the library discovery link and verify the institutional session. If coverage is absent, request an interlibrary copy rather than paying personally.",
+    "account-lock": "Repeated incorrect sign-in attempts can temporarily lock the campus identity. Wait for the lockout period or use the official account recovery page; library staff cannot reset campus passwords.",
+    "password-reset": "Use the university identity recovery portal to reset a forgotten password. Confirm the recovery method and update stored credentials on your devices afterwards. Never disclose passwords to support staff.",
+    "mfa": "Multi-factor authentication adds a second verification step to sign-in. If the enrolled device is unavailable, contact the campus identity support team for the approved recovery procedure.",
+    "guest-access": "Visitors can use selected resources on designated library terminals. Remote subscriptions are generally limited to eligible campus members; ask the service desk about guest passes and onsite access.",
+    "wifi": "Connect a campus device to the official wireless network using university credentials. Visitors should select the separate guest wireless service and follow its registration instructions.",
+    "print-quota": "Printing uses the campus print balance. Add credit through the approved payment portal before releasing a job. The status screen shows available credit and recent print charges.",
+    "print-release": "Send a document to the library print queue, then authenticate at a release station and select the queued job. Jobs that are not released within the retention period are deleted.",
+    "print-failure": "If a released print job is missing pages or the printer jams, note the device identifier and job time before contacting the desk. Staff can inspect the print queue and review the affected charge.",
+    "scan": "Multifunction stations scan documents to a permitted destination such as a USB drive or university email. Check file format and page order before leaving, and remove personal documents.",
+    "study-room": "Group study rooms require an advance reservation through the booking portal. The confirmation lists the room, start time and duration. Vacate promptly when the booking ends.",
+    "room-cancel": "Cancel an unused group-room reservation in My Bookings so another group can use the space. If a confirmation cannot be found, ask the service desk to locate the reservation.",
+    "quiet-zone": "Silent study floors prohibit conversations, calls and audible media. Collaborative work is permitted in designated group zones; staff can direct visitors to an appropriate area.",
+    "accessibility": "The accessibility service can arrange accessible workstations, assistive software and alternative-format material. Contact the designated support team in advance to discuss individual access requirements.",
+    "accessible-room": "Selected group rooms provide step-free access and adjustable desks. Use the accessibility filter on the booking portal or contact staff for help identifying a suitable space.",
+    "laptop-loan": "Short-term laptop loans require a valid campus card and acceptance of the equipment terms. Collect and return the device at the staffed desk; check its condition at handover.",
+    "charger-loan": "A limited number of charging cables and adapters are available from the service desk. Borrowers should confirm connector compatibility and return the accessory directly to staff.",
+    "opening-hours": "Regular opening hours can change during examination periods and holidays. The current hours are published on the library website; check the specific branch before travelling.",
+    "afterhours": "During designated extended opening periods, eligible students enter with their campus card. Staffed services may close earlier than the building, so arrangements requiring staff should be made in advance.",
+    "card-replacement": "Report a lost campus identification card to the card office so the old card can be disabled. Bring the required identification when collecting the replacement.",
+    "card-reader": "If a valid campus card fails at an entrance reader, check the building hours and whether the account has access privileges. Contact campus facilities for reader faults and the card office for card problems.",
+    "orientation": "New students can book a library orientation session to learn about catalog searches, loans, electronic databases and study spaces. Online introductory materials are also available.",
+    "research-help": "A subject librarian can help refine a literature search, select appropriate databases and plan search terms. Bring the research question and any citations already found to the appointment.",
+    "citation-tools": "Reference management software stores citations and inserts bibliographies into documents. Check imported citation details against the original publication before submitting academic work.",
+    "academic-integrity": "Academic work must cite sources and distinguish quotations from paraphrases. Use course guidance for permitted collaboration and AI assistance, and seek clarification from the teaching team if uncertain.",
+    "repository-deposit": "University authors may deposit eligible research outputs in the institutional repository. Check publisher permissions, embargo dates and the permitted manuscript version before upload.",
+    "copyright-scan": "Copying and digitizing library material is subject to copyright and applicable licenses. For extensive reproduction or distribution, contact the copyright support service rather than assuming permission.",
+    "data-privacy": "Public library workstations are shared. Sign out of accounts, remove downloaded files, and avoid storing sensitive documents on local disks; report suspected exposure to campus support.",
+    "network-outage": "When multiple devices lose campus connectivity, check the university service status page for an outage. Record the location and time and report persistent faults; local printer or login issues can have separate causes.",
+    "incident-report": "Report damaged equipment, hazards or urgent facility issues to the designated service desk. Describe the location and nature of the problem; for immediate danger, follow campus emergency procedures.",
+    "item-location": "A catalog record gives the branch, collection and call number. If the catalog shows Available but the shelf is empty, check nearby shelving and ask staff to perform a shelf search.",
+    "course-reserve": "High-demand course materials may be held in a short-loan reserve collection. Check the loan period in the catalog and return the item before its restricted deadline.",
+    "library-account": "My Library Account displays current loans, holds, due dates and account messages. Sign in using campus identity; consult the loans desk if a record appears incorrect.",
+    "staff-contact": "The library service desk handles borrowing, room reservations and general resource access questions. Technical campus identity problems are referred to the university identity support team.",
+    "equipment-projector": "Portable presentation equipment is booked separately from study rooms. Confirm the available connectors, collect items from the staffed desk and return them according to the equipment terms.",
+    "closed-branch": "If a branch is closed, visit another open location for staffed assistance or use digital resources online. After-hours return options vary by branch, and equipment cannot be left in a book chute."
+  },
+  "queries": [
+    {
+      "id": "d01",
+      "group": "direct",
+      "query": "How do I renew a borrowed book when another reader has a hold?",
+      "relevance": {
+        "renewal": 2,
+        "holds": 1
+      }
+    },
+    {
+      "id": "d02",
+      "group": "direct",
+      "query": "Search catalog with an ISBN and identify the physical edition",
+      "relevance": {
+        "catalog": 2,
+        "item-location": 1
+      }
+    },
+    {
+      "id": "d03",
+      "group": "direct",
+      "query": "How do I release a queued print job at the station?",
+      "relevance": {
+        "print-release": 2,
+        "print-quota": 1
+      }
+    },
+    {
+      "id": "d04",
+      "group": "direct",
+      "query": "Where do I cancel my unused group room reservation?",
+      "relevance": {
+        "room-cancel": 2,
+        "study-room": 1
+      }
+    },
+    {
+      "id": "d05",
+      "group": "direct",
+      "query": "Forgotten campus password recovery portal",
+      "relevance": {
+        "password-reset": 2,
+        "account-lock": 1
+      }
+    },
+    {
+      "id": "d06",
+      "group": "direct",
+      "query": "DOI journal article full text discovery portal",
+      "relevance": {
+        "articles": 2,
+        "publisher-paywall": 1
+      }
+    },
+    {
+      "id": "d07",
+      "group": "direct",
+      "query": "Report a lost campus identification card",
+      "relevance": {
+        "card-replacement": 2,
+        "card-reader": 1
+      }
+    },
+    {
+      "id": "d08",
+      "group": "direct",
+      "query": "Download electronic book simultaneous user restrictions",
+      "relevance": {
+        "ebooks": 2
+      }
+    },
+    {
+      "id": "p01",
+      "group": "paraphrase",
+      "query": "The volume I wanted is currently with somebody else; can I be next in line?",
+      "relevance": {
+        "holds": 2,
+        "renewal": 1
+      }
+    },
+    {
+      "id": "p02",
+      "group": "paraphrase",
+      "query": "I need a place where I can concentrate without people chatting",
+      "relevance": {
+        "quiet-zone": 2
+      }
+    },
+    {
+      "id": "p03",
+      "group": "paraphrase",
+      "query": "The machine ate half my handout after taking my money",
+      "relevance": {
+        "print-failure": 2,
+        "print-quota": 1
+      }
+    },
+    {
+      "id": "p04",
+      "group": "paraphrase",
+      "query": "I cannot get past the second identity check because my phone broke",
+      "relevance": {
+        "mfa": 2
+      }
+    },
+    {
+      "id": "p05",
+      "group": "paraphrase",
+      "query": "My reading resource asks for money even though I study here",
+      "relevance": {
+        "publisher-paywall": 2,
+        "remote-access": 1
+      }
+    },
+    {
+      "id": "p06",
+      "group": "paraphrase",
+      "query": "I cannot find the volume on the rack even though the system says it is here",
+      "relevance": {
+        "item-location": 2,
+        "catalog": 1
+      }
+    },
+    {
+      "id": "p07",
+      "group": "paraphrase",
+      "query": "I need to convert pages of paper into an electronic file",
+      "relevance": {
+        "scan": 2
+      }
+    },
+    {
+      "id": "p08",
+      "group": "paraphrase",
+      "query": "Where can I temporarily get a device to finish my assignment?",
+      "relevance": {
+        "laptop-loan": 2
+      }
+    },
+    {
+      "id": "m01",
+      "group": "multi_evidence",
+      "query": "I study from home, a subscribed paper shows a payment screen, and my institutional sign-in is not established",
+      "relevance": {
+        "remote-access": 2,
+        "publisher-paywall": 2,
+        "articles": 1
+      }
+    },
+    {
+      "id": "m02",
+      "group": "multi_evidence",
+      "query": "Reserve a group room with a step-free entrance and cancel if we cannot attend",
+      "relevance": {
+        "study-room": 2,
+        "accessible-room": 2,
+        "room-cancel": 2
+      }
+    },
+    {
+      "id": "m03",
+      "group": "multi_evidence",
+      "query": "Check campus card access after the desk closes and confirm opening hours",
+      "relevance": {
+        "afterhours": 2,
+        "opening-hours": 2,
+        "card-reader": 1
+      }
+    },
+    {
+      "id": "m04",
+      "group": "multi_evidence",
+      "query": "Print balance is charged but no output came after release",
+      "relevance": {
+        "print-failure": 2,
+        "print-quota": 1,
+        "print-release": 1
+      }
+    },
+    {
+      "id": "m05",
+      "group": "multi_evidence",
+      "query": "Borrow a laptop and compatible charging cable, then return both after use",
+      "relevance": {
+        "laptop-loan": 2,
+        "charger-loan": 2,
+        "returns": 1
+      }
+    },
+    {
+      "id": "m06",
+      "group": "multi_evidence",
+      "query": "Find an unavailable article and request it from another institution",
+      "relevance": {
+        "articles": 1,
+        "interlibrary": 2,
+        "publisher-paywall": 1
+      }
+    },
+    {
+      "id": "m07",
+      "group": "multi_evidence",
+      "query": "Prepare a literature search and manage citations with accurate bibliography",
+      "relevance": {
+        "research-help": 2,
+        "citation-tools": 2,
+        "academic-integrity": 1
+      }
+    },
+    {
+      "id": "m08",
+      "group": "multi_evidence",
+      "query": "I need alternative-format material and an accessible workstation and room",
+      "relevance": {
+        "accessibility": 2,
+        "accessible-room": 2
+      }
+    },
+    {
+      "id": "a01",
+      "group": "ambiguous",
+      "query": "Can I use the campus card after losing it and the reader stopped working?",
+      "relevance": {
+        "card-replacement": 2,
+        "card-reader": 1
+      }
+    },
+    {
+      "id": "a02",
+      "group": "ambiguous",
+      "query": "I want to return borrowed equipment when the branch is closed",
+      "relevance": {
+        "returns": 2,
+        "closed-branch": 2,
+        "afterhours": 1
+      }
+    },
+    {
+      "id": "a03",
+      "group": "ambiguous",
+      "query": "Can I download a book and distribute a large scanned portion?",
+      "relevance": {
+        "copyright-scan": 2,
+        "ebooks": 1
+      }
+    },
+    {
+      "id": "a04",
+      "group": "ambiguous",
+      "query": "I cannot log in to the library after repeated wrong passwords",
+      "relevance": {
+        "account-lock": 2,
+        "password-reset": 1,
+        "library-account": 1
+      }
+    },
+    {
+      "id": "a05",
+      "group": "ambiguous",
+      "query": "The catalog says my item is available but holds and reserves confuse me",
+      "relevance": {
+        "item-location": 2,
+        "holds": 1,
+        "course-reserve": 1,
+        "catalog": 1
+      }
+    },
+    {
+      "id": "a06",
+      "group": "ambiguous",
+      "query": "The network and printing have stopped working on several computers",
+      "relevance": {
+        "network-outage": 2,
+        "print-failure": 1
+      }
+    },
+    {
+      "id": "a07",
+      "group": "ambiguous",
+      "query": "I am a visitor needing internet and access to subscribed resources",
+      "relevance": {
+        "guest-access": 2,
+        "wifi": 2,
+        "remote-access": 1
+      }
+    },
+    {
+      "id": "a08",
+      "group": "ambiguous",
+      "query": "I want to upload a paper with publisher restrictions and cite it correctly",
+      "relevance": {
+        "repository-deposit": 2,
+        "academic-integrity": 1,
+        "citation-tools": 1
+      }
+    }
+  ]
+}

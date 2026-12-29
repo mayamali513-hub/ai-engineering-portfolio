@@ -44,10 +44,10 @@ def notebook():
 improve paraphrase retrieval without neural models or paid services?
 
 This revision uses the repository's tested implementation and versioned synthetic
-dataset (30 documents, 24 graded queries). It is generated using
+fixtures (76 documents, 56 graded queries across two synthetic domains). It is generated using
 `scripts/build_retrieval_notebook.py` and is independently runnable on CPU,
 without network access or external packages. Development and labels are AI-assisted.
-The fixture is not an independent or production benchmark.
+The fixtures are authored for illustration; neither is an independently annotated production benchmark.
 
 Source: https://github.com/mayamali513-hub/ai-engineering-portfolio""")
     code("""from collections import Counter, defaultdict
@@ -56,6 +56,7 @@ from statistics import mean
 from typing import Iterable, Protocol
 import json
 import math
+import random
 import re""")
     markdown("""## Data and evaluation protocol
 
@@ -123,18 +124,53 @@ Do not assume hybrid retrieval automatically improves every query.""")
         print(query.id, query.text, "| relevant:", query.relevance)
         for name, model in models.items():
             print(" ", name, [result.doc_id for result in model.search(query.text, 3)])""")
+    markdown("""## Cross-domain generalization diagnostic
+
+The second fixture contains 46 original fictional university-library support
+documents and 32 graded queries. It is disjoint from the technical glossary;
+all retrieval settings were fixed before creating it. Each model is fitted anew
+on that domain's unlabelled documents. This checks transfer of the algorithm
+settings, not transfer of learned word vectors. The fixtures are AI-assisted and
+not independently annotated, so numerical results are descriptive.""")
+    transfer_data = json.loads((PROJECT / "data" / "library_support_relevance.json").read_text(encoding="utf-8"))
+    transfer_lines = json.dumps(transfer_data, ensure_ascii=False, indent=2).splitlines(keepends=True)
+    code("transfer_fixture = json.loads(\n" +
+         "\n".join("    " + repr(line) for line in transfer_lines) + "\n)")
+    code(definitions("cross_domain.py", ["METRICS", "percentile", "paired_comparison",
+                                         "print_comparison"]))
+    markdown("""### Paired resampling
+
+For each query, subtract BM25 from hybrid performance, then resample these paired
+differences 2,000 times (seed 29). The percentile interval illustrates sensitivity
+to the sampled queries. It does not prove statistical significance on a population
+of real users; the labels and corpus are synthetic and not independently sampled.""")
+    code("""cross_report = {"k": 3, "bootstrap_samples": 2000, "seed": 29, "domains": {}}
+for domain, data in (("technical_glossary", fixture), ("library_support", transfer_fixture)):
+    domain_docs = data["documents"]
+    domain_queries = [Query(row["id"], row["group"], row["query"], row["relevance"])
+                      for row in data["queries"]]
+    assert all(q.relevance.keys() <= domain_docs.keys() for q in domain_queries)
+    domain_models = build_models(domain_docs)
+    result = {"documents": len(domain_docs), "queries": len(domain_queries), "k": 3,
+              "models": {name: evaluate_retriever(model, domain_queries, 3)
+                         for name, model in domain_models.items()}}
+    baseline = result["models"]["BM25"]["queries"]
+    candidate = result["models"]["Hybrid RRF"]["queries"]
+    cross_report["domains"][domain] = {"benchmark": result,
+        "hybrid_minus_bm25": {metric: paired_comparison(baseline, candidate, metric)
+                              for metric in METRICS}}
+print_comparison(cross_report)""")
     markdown("""## Limitations and next experiments
 
-The dataset is small, synthetic, domain-specific and manually labeled. It was
-used during development, so results do not establish generalization or
-statistical significance. The distributional model has no external knowledge,
-cannot encode unseen vocabulary and is limited to the context patterns of this
-corpus. The evaluation does not measure production latency or cost.
+Both corpora are synthetic, small, and manually labeled. The library corpus is
+a disjoint diagnostic dataset authored after model parameters were fixed, not
+an independently annotated test set. Neither the paired intervals nor the
+absolute scores establish generalization to real users. The distributional
+model has no external knowledge and cannot encode unseen vocabulary. This
+notebook measures ranking quality, not production latency or cost.
 
-Next: compare a free licensed pretrained embedding model on an independent,
-appropriately licensed relevance dataset and measure retrieval latency under
-controlled conditions. Use the best verified retrieval baseline for a grounded
-question-answering service.""")
+Next: evaluate appropriately licensed pretrained embeddings on an independent
+relevance dataset and build a grounded answer service with citations.""")
     return {"cells": cells, "metadata": {"kernelspec": {
         "display_name": "Python 3", "language": "python", "name": "python3"},
         "language_info": {"name": "python", "version": "3.11"}},
