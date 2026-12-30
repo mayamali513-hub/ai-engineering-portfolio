@@ -34,6 +34,10 @@ Settings are fixed, not optimized against relevance judgments. All methods break
 
 Macro-averaged measures: mean reciprocal rank (MRR), precision (relevant returns divided by k, including empty positions), recall (relevant returns divided by all labeled relevant documents), hit rate (at least one relevant return), and nDCG (graded gain `2^grade - 1` discounted by log rank, normalized by ideal DCG at k).
 
+## Grounded question answering (2026-12-30)
+
+[Grounded QA prototype](GROUNDED_QA.md) reuses BM25 or hybrid retrieval to extract exact cited passages, validate source offsets and decline questions below a fixed evidence-coverage threshold. It has a separate 30-question diagnostic for answerable and unanswerable requests, and remains an extractive (not neural-generative) baseline.
+
 ## Cross-domain evaluation (2026-12-29)
 
 [Cross-domain report](CROSS_DOMAIN.md): the same four retrieval algorithms and fixed settings were evaluated on a disjoint, fictional library-support fixture with 46 documents and 32 queries, compared with the original 30-document technical glossary. Hybrid RRF increases recall@3 from 0.604 to 0.641 in the new domain, but nDCG paired resampling illustrates uncertainty and BM25 is substantially faster in a local timing run. Both fixtures are synthetic and not independently annotated. See the linked report for precise methods, outcome, limitations, and commands.
