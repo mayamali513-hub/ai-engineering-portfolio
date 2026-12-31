@@ -69,4 +69,4 @@ The two false accepts are deliberate reported failures, not hidden or treated as
 
 ## Next steps
 
-Implement a validated local HTTP interface, improve handling of requests for missing specifics and multi-evidence questions, and evaluate independently annotated QA cases. Add an optional appropriately licensed local language model only when available; retain the source integrity checks and separately evaluate unsupported claims.
+A [validated local HTTP interface](QA_API.md) is now available. Next, improve handling of requests for missing specifics and multi-evidence questions, and evaluate independently annotated QA cases. Add an optional appropriately licensed local language model only when available; retain the source integrity checks and separately evaluate unsupported claims.
