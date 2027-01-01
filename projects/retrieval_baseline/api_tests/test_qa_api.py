@@ -11,6 +11,7 @@ from fastapi.testclient import TestClient
 from evaluate_qa import DEFAULT_CASES, load_cases
 from grounded_qa import GroundedAnswerer, build_retriever, load_corpus
 from qa_api import MODELS, corpus_digest, create_app
+from http_limits import LIMIT_DETAIL, MAX_BODY_BYTES
 
 
 class QAApiTests(unittest.TestCase):
@@ -87,6 +88,44 @@ class QAApiTests(unittest.TestCase):
         b = self.client.post("/v1/answer", json={"question": " " + question + " "}).json()
         self.assertEqual(a, b)
 
+    def test_raw_body_limit_is_inclusive_and_precedes_field_validation(self):
+        body = b'{"question":"renew borrowed books"}'
+        exact = body + b" " * (MAX_BODY_BYTES - len(body))
+        headers = {"Content-Type": "application/json"}
+        self.assertEqual(self.client.post("/v1/answer", content=exact,
+                                         headers=headers).status_code, 200)
+        with patch.object(GroundedAnswerer, "answer") as engine:
+            response = self.client.post("/v1/answer", content=exact + b" ",
+                                        headers=headers)
+            self.assertEqual(response.status_code, 413)
+            self.assertEqual(response.json(), {"detail": LIMIT_DETAIL})
+            engine.assert_not_called()
+
+    def test_escaped_unicode_question_fits_both_limits(self):
+        # Astral characters can occupy 12 bytes each when JSON-escaped.
+        payload = json.dumps({"question": "\U0001f600" * 500}, ensure_ascii=True).encode()
+        self.assertLess(len(payload), MAX_BODY_BYTES)
+        response = self.client.post("/v1/answer", content=payload,
+                                    headers={"Content-Type": "application/json"})
+        self.assertEqual(response.status_code, 200)
+
+    def test_validation_errors_do_not_reflect_input(self):
+        marker = "synthetic-rejected-input-marker"
+        for body in (
+            {"question": {"private": marker}},
+            {"question": "renew books", "model": marker},
+            {"question": "renew books", marker: marker},
+        ):
+            with self.subTest(body=body):
+                response = self.client.post("/v1/answer", json=body)
+                self.assertEqual(response.status_code, 422)
+                self.assertEqual(response.json(), {"detail": "Invalid request body"})
+                self.assertNotIn(marker, response.text)
+        response = self.client.post("/v1/answer", content='{"question":"' + marker,
+                                    headers={"Content-Type": "application/json"})
+        self.assertEqual(response.status_code, 422)
+        self.assertEqual(response.json(), {"detail": "Invalid request body"})
+
     def test_unknown_source_and_wrong_method(self):
         result = self.client.get("/v1/sources/missing-document")
         self.assertEqual(result.status_code, 404)
@@ -97,6 +136,10 @@ class QAApiTests(unittest.TestCase):
         schema = self.client.get("/openapi.json").json()
         self.assertIn("/v1/answer", schema["paths"])
         self.assertIn("/v1/sources/{doc_id}", schema["paths"])
+        responses = schema["paths"]["/v1/answer"]["post"]["responses"]
+        for code in ("413", "422"):
+            self.assertEqual(responses[code]["content"]["application/json"]["schema"]["$ref"],
+                             "#/components/schemas/ErrorResponse")
         request = schema["components"]["schemas"]["AnswerRequest"]
         self.assertEqual(request["properties"]["question"]["maxLength"], 500)
         self.assertFalse(request["additionalProperties"])

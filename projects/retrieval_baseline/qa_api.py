@@ -7,9 +7,12 @@ from pathlib import Path
 from typing import Literal
 
 from fastapi import FastAPI, HTTPException, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from grounded_qa import DEFAULT_CORPUS, GroundedAnswerer, build_retriever, load_corpus
+from http_limits import MAX_BODY_BYTES, PostBodyLimit
 
 ModelName = Literal["bm25", "hybrid"]
 MODELS: tuple[ModelName, ...] = ("bm25", "hybrid")
@@ -27,6 +30,10 @@ class AnswerRequest(BaseModel):
         if not value.strip():
             raise ValueError("question must not be blank")
         return value.strip()
+
+
+class ErrorResponse(BaseModel):
+    detail: str
 
 
 class EvidenceResponse(BaseModel):
@@ -92,13 +99,27 @@ def create_app(corpus_path: Path = DEFAULT_CORPUS) -> FastAPI:
         lifespan=lifespan,
     )
 
+    app.add_middleware(PostBodyLimit)
+
+    @app.exception_handler(RequestValidationError)
+    async def invalid_request(_request: Request, _error: RequestValidationError) -> JSONResponse:
+        # Do not reflect question text, rejected field names or parser details.
+        return JSONResponse({"detail": "Invalid request body"}, status_code=422)
+
     @app.get("/healthz", response_model=HealthResponse)
     def health(request: Request) -> HealthResponse:
         runtime: Runtime = request.app.state.qa
         return HealthResponse(status="ok", document_count=len(runtime.documents),
                               models=list(MODELS), corpus_sha256=runtime.corpus_sha256)
 
-    @app.post("/v1/answer", response_model=AnswerResponse)
+    @app.post(
+        "/v1/answer", response_model=AnswerResponse,
+        description=f"JSON request body limit: {MAX_BODY_BYTES} bytes before parsing.",
+        responses={
+            413: {"model": ErrorResponse, "description": "Request body too large"},
+            422: {"model": ErrorResponse, "description": "Invalid request body"},
+        },
+    )
     def answer(payload: AnswerRequest, request: Request) -> AnswerResponse:
         runtime: Runtime = request.app.state.qa
         result = runtime.answerers[payload.model].answer(payload.question)

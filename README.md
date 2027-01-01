@@ -22,7 +22,7 @@ Development is AI-assisted. Proposed changes are reviewed before merging; metric
 
 1. Establish TF-IDF and BM25 baselines with a labeled synthetic benchmark and comparative metrics (implemented).
 2. Compare lexical, corpus-trained distributional, and hybrid retrieval across two disjoint synthetic domains, with paired resampling and local latency diagnostics (implemented). Next: evaluate a licensed pretrained embedding model on an independent corpus.
-3. Build a local grounded, extractive question-answering prototype with source citations and abstention (implemented). A validated local HTTP API with citation lookups is implemented. Next: improve evidence selection and deployment readiness; neural generation is not yet implemented.
+3. Build a local grounded, extractive question-answering prototype with source citations and abstention (implemented). A validated local HTTP API with citation lookups, bounded POST bodies and fixed validation errors is implemented. Next: improve evidence selection and deployment readiness; neural generation is not yet implemented.
 4. Explore computer vision and applied ML projects with reproducible evaluation.
 5. Package mature projects as APIs or deployable applications.
 
