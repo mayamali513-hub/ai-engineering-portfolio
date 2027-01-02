@@ -1,0 +1,243 @@
+{
+  "version": "1.0",
+  "corpus": "library_support_relevance.json",
+  "provenance": "Original AI-assisted fictional questions and strict literal evidence requirements authored on 2027-01-02 from the existing synthetic library-support documents, before running the threshold sweep. This is a new question holdout on the same corpus, not an independent domain, annotator, or real user sample. Partial cases are unanswerable as complete requests because an essential requested fact is absent. No external or personal data.",
+  "cases": [
+    {
+      "id": "h-a01",
+      "kind": "direct",
+      "question": "What should I do when an electronic book's simultaneous-user restrictions block my access?",
+      "answerable": true,
+      "required_evidence": [
+        {
+          "doc_id": "ebooks",
+          "contains": "Simultaneous-user restrictions can prevent access temporarily; try again later or request another edition."
+        }
+      ]
+    },
+    {
+      "id": "h-a02",
+      "kind": "direct",
+      "question": "What happens to unclaimed holds after the pickup deadline?",
+      "answerable": true,
+      "required_evidence": [
+        {
+          "doc_id": "holds",
+          "contains": "unclaimed holds are released to the next patron."
+        }
+      ]
+    },
+    {
+      "id": "h-a03",
+      "kind": "paraphrase",
+      "question": "How can I locate the right edition and tell physical books from digital ones?",
+      "answerable": true,
+      "required_evidence": [
+        {
+          "doc_id": "catalog",
+          "contains": "Use the format and availability filters to distinguish physical books from digital resources and locate the correct edition."
+        }
+      ]
+    },
+    {
+      "id": "h-a04",
+      "kind": "direct",
+      "question": "My enrolled device is unavailable for multi-factor authentication. Who can help?",
+      "answerable": true,
+      "required_evidence": [
+        {
+          "doc_id": "mfa",
+          "contains": "contact the campus identity support team for the approved recovery procedure."
+        }
+      ]
+    },
+    {
+      "id": "h-a05",
+      "kind": "direct",
+      "question": "What happens to a queued print job that I never release?",
+      "answerable": true,
+      "required_evidence": [
+        {
+          "doc_id": "print-release",
+          "contains": "Jobs that are not released within the retention period are deleted."
+        }
+      ]
+    },
+    {
+      "id": "h-a06",
+      "kind": "paraphrase",
+      "question": "How do visitors connect wirelessly?",
+      "answerable": true,
+      "required_evidence": [
+        {
+          "doc_id": "wifi",
+          "contains": "Visitors should select the separate guest wireless service and follow its registration instructions."
+        }
+      ]
+    },
+    {
+      "id": "h-a07",
+      "kind": "direct",
+      "question": "How can I find group rooms with step-free access and adjustable desks?",
+      "answerable": true,
+      "required_evidence": [
+        {
+          "doc_id": "accessible-room",
+          "contains": "Use the accessibility filter on the booking portal or contact staff for help identifying a suitable space."
+        }
+      ]
+    },
+    {
+      "id": "h-a08",
+      "kind": "paraphrase",
+      "question": "What should a researcher check before uploading a manuscript?",
+      "answerable": true,
+      "required_evidence": [
+        {
+          "doc_id": "repository-deposit",
+          "contains": "Check publisher permissions, embargo dates and the permitted manuscript version before upload."
+        }
+      ]
+    },
+    {
+      "id": "h-a09",
+      "kind": "direct",
+      "question": "Can a short-loan reserve book be kept beyond its restricted deadline?",
+      "answerable": true,
+      "required_evidence": [
+        {
+          "doc_id": "course-reserve",
+          "contains": "return the item before its restricted deadline."
+        }
+      ]
+    },
+    {
+      "id": "h-a10",
+      "kind": "paraphrase",
+      "question": "A billing screen appears for a subscribed journal and coverage is absent. What alternative is recommended?",
+      "answerable": true,
+      "required_evidence": [
+        {
+          "doc_id": "publisher-paywall",
+          "contains": "If coverage is absent, request an interlibrary copy rather than paying personally."
+        }
+      ]
+    },
+    {
+      "id": "h-a11",
+      "kind": "multi_evidence",
+      "question": "What must I bring to a literature search appointment, and what citation details should I verify before submitting academic work?",
+      "answerable": true,
+      "required_evidence": [
+        {
+          "doc_id": "research-help",
+          "contains": "Bring the research question and any citations already found to the appointment."
+        },
+        {
+          "doc_id": "citation-tools",
+          "contains": "Check imported citation details against the original publication before submitting academic work."
+        }
+      ]
+    },
+    {
+      "id": "h-a12",
+      "kind": "multi_evidence",
+      "question": "Can I book portable presentation equipment together with a study room, and what do I need for a laptop loan?",
+      "answerable": true,
+      "required_evidence": [
+        {
+          "doc_id": "equipment-projector",
+          "contains": "Portable presentation equipment is booked separately from study rooms."
+        },
+        {
+          "doc_id": "laptop-loan",
+          "contains": "Short-term laptop loans require a valid campus card and acceptance of the equipment terms."
+        }
+      ]
+    },
+    {
+      "id": "h-u01",
+      "kind": "absent_specific",
+      "question": "What exact duration in days is allowed before an unclaimed hold is released?",
+      "answerable": false,
+      "required_evidence": []
+    },
+    {
+      "id": "h-u02",
+      "kind": "absent_specific",
+      "question": "What is the name of the official wireless network for visitors?",
+      "answerable": false,
+      "required_evidence": []
+    },
+    {
+      "id": "h-u03",
+      "kind": "absent_specific",
+      "question": "What are the room numbers of currently available step-free group rooms?",
+      "answerable": false,
+      "required_evidence": []
+    },
+    {
+      "id": "h-u04",
+      "kind": "absent_specific",
+      "question": "What is the exact retention period in minutes for unreleased print jobs?",
+      "answerable": false,
+      "required_evidence": []
+    },
+    {
+      "id": "h-u05",
+      "kind": "absent_specific",
+      "question": "Which publisher license permits downloading the electronic book I have opened?",
+      "answerable": false,
+      "required_evidence": []
+    },
+    {
+      "id": "h-u06",
+      "kind": "absent_specific",
+      "question": "Which file formats does a scan station support for USB destinations?",
+      "answerable": false,
+      "required_evidence": []
+    },
+    {
+      "id": "h-u07",
+      "kind": "absent_specific",
+      "question": "What fee applies to lost or damaged loan laptops?",
+      "answerable": false,
+      "required_evidence": []
+    },
+    {
+      "id": "h-u08",
+      "kind": "absent_specific",
+      "question": "What operating system version is installed on the public library workstations?",
+      "answerable": false,
+      "required_evidence": []
+    },
+    {
+      "id": "h-u09",
+      "kind": "partial",
+      "question": "How do I add print credit and what is the exact minimum recharge amount?",
+      "answerable": false,
+      "required_evidence": []
+    },
+    {
+      "id": "h-u10",
+      "kind": "partial",
+      "question": "Where do I collect portable presentation equipment and which models are currently available?",
+      "answerable": false,
+      "required_evidence": []
+    },
+    {
+      "id": "h-u11",
+      "kind": "unrelated",
+      "question": "What is the exchange rate for Australian dollars today?",
+      "answerable": false,
+      "required_evidence": []
+    },
+    {
+      "id": "h-u12",
+      "kind": "unrelated",
+      "question": "Which train route serves the campus station?",
+      "answerable": false,
+      "required_evidence": []
+    }
+  ]
+}

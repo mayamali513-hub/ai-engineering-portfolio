@@ -67,6 +67,10 @@ Both approaches obtained identical aggregate results with this selector. Hybrid'
 
 The two false accepts are deliberate reported failures, not hidden or treated as correct answers. The fixture is small and purpose-built; no production or statistical generalization claim is made. The sentence splitter is simple, coverage ignores linguistic entailment, and the retrievers lack neural semantic understanding. This prototype is suitable for engineering demonstrations, not real library advice.
 
+## Selective QA threshold audit (2027-01-02)
+
+The [development-only selection and question-holdout audit](SELECTIVE_QA.md) measures the trade-off between abstention and strict evidence recall. Both models selected 0.65 using development cases, but on 24 new questions the selected gate still accepted 2/12 unanswerables and recovered only 4/12 answerable cases. The default cutoff remains unchanged; this is a diagnostic rather than a deployment recommendation.
+
 ## Next steps
 
 A [validated local HTTP interface](QA_API.md) is now available. Next, improve handling of requests for missing specifics and multi-evidence questions, and evaluate independently annotated QA cases. Add an optional appropriately licensed local language model only when available; retain the source integrity checks and separately evaluate unsupported claims.

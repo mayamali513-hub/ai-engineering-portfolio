@@ -36,7 +36,7 @@ Macro-averaged measures: mean reciprocal rank (MRR), precision (relevant returns
 
 ## Grounded question answering (2026-12-30)
 
-[Grounded QA prototype](GROUNDED_QA.md) reuses BM25 or hybrid retrieval to extract exact cited passages, validate source offsets and decline questions below a fixed evidence-coverage threshold. It has a separate 30-question diagnostic for answerable and unanswerable requests, and remains an extractive (not neural-generative) baseline. The optional [local HTTP API](QA_API.md) adds versioned JSON endpoints, validation and citation verification; the original retrieval and QA commands remain dependency-free.
+[Grounded QA prototype](GROUNDED_QA.md) reuses BM25 or hybrid retrieval to extract exact cited passages, validate source offsets and decline questions below a fixed evidence-coverage threshold. It has a separate 30-question diagnostic for answerable and unanswerable requests, and remains an extractive (not neural-generative) baseline. A separate [selective QA threshold audit](SELECTIVE_QA.md) compares development-selected gates on 24 new synthetic questions, documenting why the stricter threshold is not adopted. The optional [local HTTP API](QA_API.md) adds versioned JSON endpoints, validation and citation verification; the original retrieval and QA commands remain dependency-free.
 
 ## Cross-domain evaluation (2026-12-29)
 
