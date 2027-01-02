@@ -1,0 +1,248 @@
+{
+  "version": "1.0",
+  "provenance": "Original synthetic technical knowledge snippets and manually authored graded relevance labels. AI-assisted. No external source corpus or personal data. Intended for smoke testing, not generalization.",
+  "documents": {
+    "containers": "Docker containers package application code, dependencies and runtime into portable images. An image can be run consistently in different environments.",
+    "orchestration": "Kubernetes orchestrates containers across machines. It schedules workloads, balances traffic and replaces failed replicas.",
+    "virtualenv": "Python virtual environments isolate package versions for separate projects without packaging the operating system.",
+    "unit-tests": "Unit tests verify isolated functions. Small deterministic tests catch regressions quickly and should not require external services.",
+    "integration-tests": "Integration tests verify interactions among components such as databases, APIs and message queues. They can detect interface mismatches missed by unit testing.",
+    "ci": "Continuous integration runs automated builds and tests when changes are proposed. A failing check can block changes from merging.",
+    "cd": "Continuous delivery automates packaging and deployment readiness. Release pipelines can promote tested artifacts through staging and production.",
+    "rollback": "A deployment rollback restores a previously known-good release when monitoring reveals errors. Canary releases limit the blast radius.",
+    "sql-index": "SQL indexes accelerate queries by reducing full table scans. They consume storage and increase the overhead of updates and inserts.",
+    "transactions": "Database transactions provide atomicity, consistency, isolation and durability. A failed transaction can roll back incomplete writes.",
+    "cache": "Caching stores frequently requested results closer to consumers to reduce repeated computation and lower response times. Invalidation prevents stale results.",
+    "vector-index": "A vector index stores dense embeddings and finds approximate nearest neighbors. It trades retrieval speed, memory consumption and accuracy.",
+    "tfidf": "TF-IDF assigns weights using term frequency and inverse document frequency. Cosine similarity compares normalized document and query vectors.",
+    "bm25": "BM25 is a lexical ranking function with inverse document frequency, term frequency saturation and document length normalization.",
+    "embeddings": "Semantic embeddings map text into dense vectors so expressions with similar meaning can be near one another despite different wording.",
+    "hybrid": "Hybrid retrieval combines lexical search and semantic vector search. Reciprocal rank fusion can combine the two rankings without comparing raw scores.",
+    "rag": "Retrieval augmented generation selects supporting passages and conditions a language model on retrieved evidence to answer questions with sources.",
+    "rag-eval": "Grounded question answering evaluation checks whether generated claims are supported by cited retrieved passages. Retrieval quality and generation correctness are assessed separately.",
+    "mrr": "Mean reciprocal rank rewards the position of the first relevant search result. It averages the inverse rank across queries.",
+    "recall": "Recall measures the fraction of labeled relevant items retrieved. Precision measures the share of returned positions that contain relevant items.",
+    "drift": "Model monitoring detects distribution changes after deployment. Input drift can reduce predictive accuracy when new observations differ from training data.",
+    "crossval": "Cross validation repeatedly splits data into training and validation folds to estimate generalization performance.",
+    "leakage": "Data leakage occurs when training features reveal future information or target values that would not be available during prediction.",
+    "latency": "Latency measures response delay for individual requests. Throughput measures the number of requests processed per unit of time.",
+    "observability": "Observability uses logs, metrics and traces to diagnose failures in distributed services and monitor operational health.",
+    "auth": "Authentication verifies identity; authorization determines which operations an authenticated identity is permitted to perform.",
+    "api-validation": "An HTTP API validates incoming payloads against a schema and responds with useful error codes for invalid inputs.",
+    "secrets": "Credentials and API tokens belong in encrypted secrets storage or environment variables. Never commit secrets to source control.",
+    "rerank": "A reranker scores a candidate set produced by first stage retrieval to improve ordering. This adds compute and often increases latency.",
+    "rate-limit": "Rate limiting restricts how frequently clients can call an API. It protects shared resources from overload and abusive traffic."
+  },
+  "queries": [
+    {
+      "id": "k01",
+      "group": "keyword",
+      "query": "term frequency saturation document length normalization",
+      "relevance": {
+        "bm25": 2,
+        "tfidf": 1
+      }
+    },
+    {
+      "id": "k02",
+      "group": "keyword",
+      "query": "database transactions atomicity isolation",
+      "relevance": {
+        "transactions": 2
+      }
+    },
+    {
+      "id": "k03",
+      "group": "keyword",
+      "query": "mean reciprocal rank first relevant result",
+      "relevance": {
+        "mrr": 2
+      }
+    },
+    {
+      "id": "k04",
+      "group": "keyword",
+      "query": "API tokens encrypted secrets storage",
+      "relevance": {
+        "secrets": 2
+      }
+    },
+    {
+      "id": "k05",
+      "group": "keyword",
+      "query": "cross validation folds training validation",
+      "relevance": {
+        "crossval": 2
+      }
+    },
+    {
+      "id": "k06",
+      "group": "keyword",
+      "query": "Kubernetes schedules containers failed replicas",
+      "relevance": {
+        "orchestration": 2
+      }
+    },
+    {
+      "id": "m01",
+      "group": "multi_evidence",
+      "query": "automated tests before merging software changes",
+      "relevance": {
+        "ci": 2,
+        "unit-tests": 1,
+        "integration-tests": 1
+      }
+    },
+    {
+      "id": "m02",
+      "group": "multi_evidence",
+      "query": "combine lexical and semantic retrieval rankings",
+      "relevance": {
+        "hybrid": 2,
+        "embeddings": 1,
+        "bm25": 1
+      }
+    },
+    {
+      "id": "m03",
+      "group": "multi_evidence",
+      "query": "question answering with evidence and citations evaluation",
+      "relevance": {
+        "rag": 2,
+        "rag-eval": 2
+      }
+    },
+    {
+      "id": "m04",
+      "group": "multi_evidence",
+      "query": "measure quality of search rankings with relevant documents",
+      "relevance": {
+        "mrr": 2,
+        "recall": 2
+      }
+    },
+    {
+      "id": "m05",
+      "group": "multi_evidence",
+      "query": "portable applications and managing container fleets",
+      "relevance": {
+        "containers": 2,
+        "orchestration": 2
+      }
+    },
+    {
+      "id": "m06",
+      "group": "multi_evidence",
+      "query": "deployment errors after release monitoring and rollback",
+      "relevance": {
+        "rollback": 2,
+        "observability": 1,
+        "cd": 1
+      }
+    },
+    {
+      "id": "a01",
+      "group": "ambiguous",
+      "query": "database index retrieval speed accuracy",
+      "relevance": {
+        "sql-index": 2,
+        "vector-index": 2
+      }
+    },
+    {
+      "id": "a02",
+      "group": "ambiguous",
+      "query": "model validation data future information",
+      "relevance": {
+        "crossval": 1,
+        "leakage": 2
+      }
+    },
+    {
+      "id": "a03",
+      "group": "ambiguous",
+      "query": "API requests response time protection",
+      "relevance": {
+        "rate-limit": 2,
+        "latency": 1,
+        "cache": 1
+      }
+    },
+    {
+      "id": "a04",
+      "group": "ambiguous",
+      "query": "rank fusion search score ordering",
+      "relevance": {
+        "hybrid": 2,
+        "rerank": 1,
+        "mrr": 1
+      }
+    },
+    {
+      "id": "a05",
+      "group": "ambiguous",
+      "query": "testing components interfaces and regressions",
+      "relevance": {
+        "integration-tests": 2,
+        "unit-tests": 2
+      }
+    },
+    {
+      "id": "a06",
+      "group": "ambiguous",
+      "query": "restore incomplete changes after a failure",
+      "relevance": {
+        "transactions": 2,
+        "rollback": 2
+      }
+    },
+    {
+      "id": "p01",
+      "group": "paraphrase",
+      "query": "ship a program so it behaves identically on another computer",
+      "relevance": {
+        "containers": 2
+      }
+    },
+    {
+      "id": "p02",
+      "group": "paraphrase",
+      "query": "words conveying equivalent ideas despite dissimilar vocabulary",
+      "relevance": {
+        "embeddings": 2
+      }
+    },
+    {
+      "id": "p03",
+      "group": "paraphrase",
+      "query": "a prediction system becomes unreliable because its population evolves",
+      "relevance": {
+        "drift": 2
+      }
+    },
+    {
+      "id": "p04",
+      "group": "paraphrase",
+      "query": "prove a person is who they claim before granting privileges",
+      "relevance": {
+        "auth": 2
+      }
+    },
+    {
+      "id": "p05",
+      "group": "paraphrase",
+      "query": "prevent one consumer from overwhelming a shared endpoint",
+      "relevance": {
+        "rate-limit": 2
+      }
+    },
+    {
+      "id": "p06",
+      "group": "paraphrase",
+      "query": "reduce redundant work by retaining previous answers",
+      "relevance": {
+        "cache": 2
+      }
+    }
+  ]
+}

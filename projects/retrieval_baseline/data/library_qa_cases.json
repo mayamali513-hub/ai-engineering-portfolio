@@ -1,0 +1,293 @@
+{
+  "version": "1.0",
+  "provenance": "Original AI-assisted manually authored questions and required literal source spans based on the fictional library support corpus. Unanswerable cases ask for absent specifics or unrelated information. This test is illustrative, not independently annotated or real user data. The coverage gate parameters were fixed before evaluating cases.",
+  "corpus": "library_support_relevance.json",
+  "cases": [
+    {
+      "id": "a01",
+      "question": "How do I renew borrowed books before the due date?",
+      "answerable": true,
+      "required_evidence": [
+        {
+          "doc_id": "renewal",
+          "contains": "Borrowed books can be renewed through My Library Account before the due date."
+        }
+      ]
+    },
+    {
+      "id": "a02",
+      "question": "Where can I return equipment laptops and fragile media?",
+      "answerable": true,
+      "required_evidence": [
+        {
+          "doc_id": "returns",
+          "contains": "Equipment, laptops and fragile media must be returned directly to staff"
+        }
+      ]
+    },
+    {
+      "id": "a03",
+      "question": "How do I reset a forgotten password?",
+      "answerable": true,
+      "required_evidence": [
+        {
+          "doc_id": "password-reset",
+          "contains": "Use the university identity recovery portal to reset a forgotten password."
+        }
+      ]
+    },
+    {
+      "id": "a04",
+      "question": "Where can I cancel my unused group-room reservation?",
+      "answerable": true,
+      "required_evidence": [
+        {
+          "doc_id": "room-cancel",
+          "contains": "Cancel an unused group-room reservation in My Bookings"
+        }
+      ]
+    },
+    {
+      "id": "a05",
+      "question": "How do I report a lost campus identification card?",
+      "answerable": true,
+      "required_evidence": [
+        {
+          "doc_id": "card-replacement",
+          "contains": "Report a lost campus identification card to the card office"
+        }
+      ]
+    },
+    {
+      "id": "a06",
+      "question": "How do I access databases off-campus using campus identity?",
+      "answerable": true,
+      "required_evidence": [
+        {
+          "doc_id": "remote-access",
+          "contains": "Off-campus database access requires signing in through the university library gateway"
+        }
+      ]
+    },
+    {
+      "id": "a07",
+      "question": "What if a printer jams after a released print job?",
+      "answerable": true,
+      "required_evidence": [
+        {
+          "doc_id": "print-failure",
+          "contains": "If a released print job is missing pages or the printer jams"
+        }
+      ]
+    },
+    {
+      "id": "a08",
+      "question": "How do I request a book unavailable in the local collection?",
+      "answerable": true,
+      "required_evidence": [
+        {
+          "doc_id": "interlibrary",
+          "contains": "submit an interlibrary loan request with title, author and publication details"
+        }
+      ]
+    },
+    {
+      "id": "a09",
+      "question": "How can I find a journal article with a DOI?",
+      "answerable": true,
+      "required_evidence": [
+        {
+          "doc_id": "articles",
+          "contains": "Use a DOI or complete citation to locate full text"
+        }
+      ]
+    },
+    {
+      "id": "a10",
+      "question": "Where can I get help refining a literature search?",
+      "answerable": true,
+      "required_evidence": [
+        {
+          "doc_id": "research-help",
+          "contains": "A subject librarian can help refine a literature search"
+        }
+      ]
+    },
+    {
+      "id": "a11",
+      "question": "How can I deposit research outputs in the institutional repository?",
+      "answerable": true,
+      "required_evidence": [
+        {
+          "doc_id": "repository-deposit",
+          "contains": "University authors may deposit eligible research outputs in the institutional repository."
+        }
+      ]
+    },
+    {
+      "id": "a12",
+      "question": "I need a place where I can concentrate without people chatting",
+      "answerable": true,
+      "required_evidence": [
+        {
+          "doc_id": "quiet-zone",
+          "contains": "Silent study floors prohibit conversations, calls and audible media."
+        }
+      ]
+    },
+    {
+      "id": "a13",
+      "question": "What if a catalog record shows Available but the shelf is empty?",
+      "answerable": true,
+      "required_evidence": [
+        {
+          "doc_id": "item-location",
+          "contains": "If the catalog shows Available but the shelf is empty"
+        }
+      ]
+    },
+    {
+      "id": "a14",
+      "question": "What if a campus identity sign-in is locked after repeated incorrect attempts?",
+      "answerable": true,
+      "required_evidence": [
+        {
+          "doc_id": "account-lock",
+          "contains": "Repeated incorrect sign-in attempts can temporarily lock the campus identity."
+        }
+      ]
+    },
+    {
+      "id": "a15",
+      "question": "How do I book a group study room and cancel an unused reservation?",
+      "answerable": true,
+      "required_evidence": [
+        {
+          "doc_id": "study-room",
+          "contains": "Group study rooms require an advance reservation"
+        },
+        {
+          "doc_id": "room-cancel",
+          "contains": "Cancel an unused group-room reservation"
+        }
+      ]
+    },
+    {
+      "id": "a16",
+      "question": "Where do I collect a laptop loan and borrow charging cables?",
+      "answerable": true,
+      "required_evidence": [
+        {
+          "doc_id": "laptop-loan",
+          "contains": "Collect and return the device at the staffed desk"
+        },
+        {
+          "doc_id": "charger-loan",
+          "contains": "charging cables and adapters are available from the service desk"
+        }
+      ]
+    },
+    {
+      "id": "a17",
+      "question": "Access a subscribed article off-campus and avoid a payment screen",
+      "answerable": true,
+      "required_evidence": [
+        {
+          "doc_id": "remote-access",
+          "contains": "Off-campus database access requires signing in"
+        },
+        {
+          "doc_id": "publisher-paywall",
+          "contains": "If a subscribed article displays a payment screen"
+        }
+      ]
+    },
+    {
+      "id": "a18",
+      "question": "How to sign out of shared public workstations and report suspected exposure?",
+      "answerable": true,
+      "required_evidence": [
+        {
+          "doc_id": "data-privacy",
+          "contains": "Sign out of accounts, remove downloaded files"
+        },
+        {
+          "doc_id": "data-privacy",
+          "contains": "report suspected exposure to campus support"
+        }
+      ]
+    },
+    {
+      "id": "u01",
+      "question": "What is the exact dollar amount of an overdue-book penalty?",
+      "answerable": false,
+      "required_evidence": []
+    },
+    {
+      "id": "u02",
+      "question": "What is today's exact closing time for the central library branch?",
+      "answerable": false,
+      "required_evidence": []
+    },
+    {
+      "id": "u03",
+      "question": "What is the maximum number of books I can borrow?",
+      "answerable": false,
+      "required_evidence": []
+    },
+    {
+      "id": "u04",
+      "question": "What exact number of minutes does a campus identity lockout last?",
+      "answerable": false,
+      "required_evidence": []
+    },
+    {
+      "id": "u05",
+      "question": "What is the current hourly price of a group study room?",
+      "answerable": false,
+      "required_evidence": []
+    },
+    {
+      "id": "u06",
+      "question": "Which particular printer model is installed at the service desk?",
+      "answerable": false,
+      "required_evidence": []
+    },
+    {
+      "id": "u07",
+      "question": "What is the current weather forecast in Melbourne?",
+      "answerable": false,
+      "required_evidence": []
+    },
+    {
+      "id": "u08",
+      "question": "What are the results of the most recent football match?",
+      "answerable": false,
+      "required_evidence": []
+    },
+    {
+      "id": "u09",
+      "question": "What exact phone number should I call for library accessibility?",
+      "answerable": false,
+      "required_evidence": []
+    },
+    {
+      "id": "u10",
+      "question": "Who is the current director of the university library?",
+      "answerable": false,
+      "required_evidence": []
+    },
+    {
+      "id": "u11",
+      "question": "How much credit does my individual print balance have?",
+      "answerable": false,
+      "required_evidence": []
+    },
+    {
+      "id": "u12",
+      "question": "What is the maximum file size for institutional repository uploads?",
+      "answerable": false,
+      "required_evidence": []
+    }
+  ]
+}

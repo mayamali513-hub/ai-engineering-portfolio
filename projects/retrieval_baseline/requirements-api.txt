@@ -1,0 +1,6 @@
+# Optional local HTTP adapter and test client; core retrieval stays dependency-free.
+fastapi==0.141.1
+starlette==1.6.0
+pydantic==2.13.4
+uvicorn==0.52.1
+httpx==0.28.1
